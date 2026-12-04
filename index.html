@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botcake CRM</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e6e8f0;--ac:#6366f1;--ac2:#8b5cf6;--sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);--r:16px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0b0d14;--card:#141824;--tx:#e8ebf4;--mut:#8a93a8;--bd:#232838;--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--bd)}
+.top>div{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 4px 12px rgba(99,102,241,.4)}
+.nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px}
+.nav button{border:0;background:none;padding:6px 14px;border-radius:9px;color:var(--mut);cursor:pointer;font-weight:500}
+.nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:0 2px 8px rgba(99,102,241,.35)}
+.sp{flex:1}
+.btn{border:1px solid var(--bd);background:var(--card);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:500;transition:.15s}
+.btn:hover{border-color:var(--ac)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.btn.d{color:#ef4444}
+.ic{width:36px;padding:8px 0;text-align:center}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;cursor:pointer;box-shadow:var(--sh);transition:.15s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-2px)}
+.stat.on{outline:2px solid var(--ac)}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.stat span{color:var(--mut);font-size:12px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.search{width:100%;max-width:420px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:16px;outline:none}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,102,241,.18)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:18px;margin-bottom:16px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th{text-align:left;padding:12px 16px;color:var(--mut);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--bd)}
+td{padding:12px 16px;border-bottom:1px solid var(--bd)}
+tr:last-child td{border-bottom:0}
+tr.r{cursor:pointer;transition:.12s}tr.r:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.mut{color:var(--mut);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:1px 8px;font-size:11px;margin:0 4px 4px 0;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:48px 16px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
+.colm{background:color-mix(in srgb,var(--card) 60%,var(--bg));border:1px solid var(--bd);border-radius:var(--r);padding:10px;min-height:240px}
+.colm.over{outline:2px dashed var(--ac)}
+.colm h4{margin:4px 6px 10px;display:flex;align-items:center;gap:8px;font-size:13px}
+.colm h4 em{margin-left:auto;font-style:normal;color:var(--mut);font-weight:500}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px;cursor:grab;box-shadow:var(--sh)}
+.k:active{cursor:grabbing}
+.k b{display:block;margin-bottom:2px}
+label{display:block;font-size:12px;font-weight:500;color:var(--mut);margin:12px 0 5px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;outline:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog{border:0;background:var(--card);color:var(--tx);margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);padding:22px;box-shadow:-20px 0 60px rgba(0,0,0,.25);border-left:1px solid var(--bd);overflow-y:auto}
+dialog::backdrop{background:rgba(10,12,20,.5);backdrop-filter:blur(3px)}
+dialog h3{margin:0;font-size:18px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:22px}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:14px;overflow-x:auto;font-size:12px;margin:8px 0}
+h2{font-size:15px;margin:0 0 4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:8px 0;color:var(--mut)}
+.steps li:before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:20;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.drop{border:2px dashed var(--bd);border-radius:14px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--ac);color:var(--ac)}
+@media(max-width:640px){main{padding:14px}.top>div{padding:10px 14px}.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div>
+  <div class="logo"><i>🤖</i>Botcake CRM</div>
+  <div class="nav"><button id="n1" class="on">List</button><button id="n2">Board</button><button id="n3">Botcake</button></div>
+  <div class="sp"></div><span id="live" class="mut">● Connecting…</span>
+  <button class="btn ic" id="theme" title="Toggle theme">◐</button>
+  <button class="btn p" id="add">+ New contact</button>
+</div></div>
+
+<main>
+  <div id="vc">
+    <div class="stats" id="stats"></div>
+    <input class="search" id="q" placeholder="Search name, email, phone, tag, notes…">
+    <div id="vlist" class="card sc"><table><thead><tr><th>Contact</th><th>Details</th><th>Stage</th><th>Tags</th><th>Updated</th></tr></thead><tbody id="rows"></tbody></table><div id="none" class="empty" hidden></div></div>
+    <div id="vboard" class="board" hidden></div>
+  </div>
+
+  <div id="vb" hidden>
+    <div class="card pad">
+      <h2>Import from Botcake</h2>
+      <ul class="steps">
+        <li>In Botcake, open your contacts and export them as CSV.</li>
+        <li>Drop the file below, or paste CSV/JSON.</li>
+        <li>Re-importing is safe: contacts update instead of duplicating.</li>
+      </ul>
+      <div class="drop" id="drop">Click or drop a .csv / .json file here<input type="file" id="file" accept=".csv,.json,.txt" hidden></div>
+      <label>…or paste CSV / JSON</label>
+      <textarea id="paste" rows="4" placeholder="user_id,full_name,email,phone,tags&#10;1234,Ana Cruz,ana@mail.com,09171234567,lead"></textarea>
+      <div class="row"><button class="btn" id="exp">Export CSV</button><button class="btn p" id="imp">Import</button></div>
+    </div>
+    <div class="card pad">
+      <h2>Column matching</h2>
+      <p class="mut">Headers are matched automatically. Unmatched columns are saved into Notes.</p>
+      <pre>botcake id : user_id, psid, subscriber_id, contact_id, id
+name       : full_name, name (or first_name + last_name)
+email      : email            phone : phone, phone_number, mobile
+platform   : platform, channel    tags : tags, tag  (, or ; separated)
+stage      : stage, status    notes : notes, note, last_message</pre>
+    </div>
+    <div class="card pad">
+      <h2>Live sync from Botcake</h2>
+      <p class="mut">Add an HTTP request action at the end of your Botcake flow with this URL, header and JSON body:</p>
+      <pre id="tpl"></pre>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dt">Contact</h3>
+  <label>Full name</label><input id="f_name">
+  <div class="g2"><div><label>Email</label><input id="f_email" type="email"></div><div><label>Phone</label><input id="f_phone"></div></div>
+  <div class="g2"><div><label>Stage</label><select id="f_stage"></select></div><div><label>Platform</label><input id="f_platform" placeholder="messenger, instagram…"></div></div>
+  <div class="g2"><div><label>Botcake user ID</label><input id="f_bid"></div><div><label>Tags (comma separated)</label><input id="f_tags"></div></div>
+  <label>Notes</label><textarea id="f_notes" rows="5"></textarea>
+  <div class="row"><button class="btn d" id="del">Delete</button><button class="btn" id="cancel">Cancel</button><button class="btn p" id="save">Save</button></div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const STAGES=["New","Contacted","Qualified","Won","Lost"];
+const COL={New:"#6366f1",Contacted:"#0ea5e9",Qualified:"#f59e0b",Won:"#10b981",Lost:"#ef4444"};
+const KEY="botcake-crm:v1";
+let contacts=[],filter="All",editing=null,view="list";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const splitTags=s=>[...new Set(String(s||"").split(/[,;|]/).map(t=>t.trim()).filter(Boolean))];
+const initials=n=>(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"?";
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 65% 55%)`};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)};
+
+/* ---------- storage (shared, via /api/contacts) ---------- */
+let pw=localStorage.getItem("botcake-crm:pw")||"",asking=false;
+async function api(method,body,qs=""){
+  const r=await fetch("/api/contacts"+qs,{method,headers:{"content-type":"application/json","x-crm-password":pw},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){
+    if(asking)throw new Error("auth");asking=true;
+    const p=prompt("Enter CRM password");asking=false;
+    if(!p)throw new Error("auth");pw=p;localStorage.setItem("botcake-crm:pw",p);return api(method,body,qs);
+  }
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);
+  return r.json();
+}
+const live=(t,ok)=>{$("live").textContent=t;$("live").style.color=ok?"#10b981":"#ef4444"};
+async function load(){
+  if($("dlg").open)return;
+  try{const j=await api("GET");contacts=j.contacts;live("● Live",true);render()}
+  catch(e){live("● "+(e.message=="auth"?"Locked":"Offline: "+e.message),false)}
+}
+const persist=()=>api("PUT",contacts).catch(e=>toast("Sync failed: "+e.message));
+function save(c){c.updated=Date.now();const i=contacts.findIndex(x=>x.id===c.id);i<0?contacts.push(c):contacts[i]=c;render();api("PUT",c).catch(e=>toast("Sync failed: "+e.message))}
+function remove(id){contacts=contacts.filter(c=>c.id!==id);render();api("DELETE",null,"?id="+encodeURIComponent(id)).catch(e=>toast("Sync failed: "+e.message))}
+load();setInterval(load,15000);
+
+/* ---------- theme ---------- */
+const th=localStorage.getItem("botcake-crm:theme");
+if(th)document.documentElement.dataset.theme=th;
+$("theme").onclick=()=>{const d=document.documentElement,n=(d.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark"?"light":"dark";d.dataset.theme=n;try{localStorage.setItem("botcake-crm:theme",n)}catch(e){}};
+
+/* ---------- render ---------- */
+$("tpl").textContent="POST "+location.origin+"/api/botcake\nx-webhook-secret: YOUR_SECRET\ncontent-type: application/json\n\n"+JSON.stringify({user_id:"{{user_id}}",platform:"messenger",full_name:"{{full_name}}",email:"{{email}}",phone:"{{phone}}",tags:["botcake-lead"],notes:"{{last_message}}"},null,2);
+$("f_stage").innerHTML=STAGES.map(s=>`<option>${s}</option>`).join("");
+const pill=s=>`<span class="pill" style="background:${COL[s]}1f;color:${COL[s]}"><i class="dot" style="background:${COL[s]}"></i>${s}</span>`;
+function filtered(){
+  const q=$("q").value.trim().toLowerCase();
+  return contacts.filter(c=>(filter==="All"||c.stage===filter)&&(!q||[c.name,c.email,c.phone,c.notes,c.platform,(c.tags||[]).join(" ")].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.updated||0)-(a.updated||0));
+}
+function render(){
+  const cnt=s=>contacts.filter(c=>c.stage===s).length;
+  $("stats").innerHTML=[["All",contacts.length,"#94a3b8"],...STAGES.map(s=>[s,cnt(s),COL[s]])].map(([s,n,c])=>`<div class="stat ${filter===s?"on":""}" data-s="${s}"><b>${n}</b><span><i class="dot" style="background:${c}"></i>${s}</span></div>`).join("");
+  const list=filtered();
+  $("rows").innerHTML=list.map(c=>`<tr class="r" data-id="${esc(c.id)}"><td><div class="who"><div class="av" style="background:${hue(c.name||c.email||c.id)}">${esc(initials(c.name))}</div><div><b>${esc(c.name||"(no name)")}</b><div class="mut">${esc(c.platform||"")}</div></div></div></td>
+  <td>${esc(c.email||"—")}<div class="mut">${esc(c.phone||"")}</div></td><td>${pill(c.stage)}</td>
+  <td>${(c.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</td><td class="mut">${c.updated?new Date(c.updated).toLocaleDateString():""}</td></tr>`).join("");
+  $("none").hidden=list.length>0;
+  $("none").textContent=contacts.length?"No contacts match.":"No contacts yet. Add one, or import your Botcake export in the Botcake tab.";
+  $("vlist").hidden=view!=="list";$("vboard").hidden=view!=="board";
+  if(view==="board")$("vboard").innerHTML=STAGES.map(s=>`<div class="colm" data-s="${s}"><h4><i class="dot" style="background:${COL[s]}"></i>${s}<em>${list.filter(c=>c.stage===s).length}</em></h4>${
+    list.filter(c=>c.stage===s).map(c=>`<div class="k" draggable="true" data-id="${esc(c.id)}"><div class="who"><div class="av" style="background:${hue(c.name||c.email||c.id)};width:30px;height:30px;font-size:11px">${esc(initials(c.name))}</div><div><b>${esc(c.name||"(no name)")}</b><div class="mut">${esc(c.email||c.phone||c.platform||"")}</div></div></div>${(c.tags||[]).length?`<div style="margin-top:8px">${c.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}</div>`).join("")}</div>`).join("");
+}
+$("stats").onclick=e=>{const s=e.target.closest(".stat");if(s){filter=s.dataset.s;render()}};
+$("q").oninput=render;
+$("rows").onclick=e=>{const r=e.target.closest("tr");if(r)openC(contacts.find(c=>c.id===r.dataset.id))};
+$("vboard").onclick=e=>{const k=e.target.closest(".k");if(k)openC(contacts.find(c=>c.id===k.dataset.id))};
+$("vboard").ondragstart=e=>{const k=e.target.closest(".k");if(k)e.dataTransfer.setData("text/plain",k.dataset.id)};
+$("vboard").ondragover=e=>{const c=e.target.closest(".colm");if(c){e.preventDefault();document.querySelectorAll(".colm").forEach(x=>x.classList.toggle("over",x===c))}};
+$("vboard").ondragleave=e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest("#vboard"))document.querySelectorAll(".colm").forEach(x=>x.classList.remove("over"))};
+$("vboard").ondrop=e=>{e.preventDefault();const col=e.target.closest(".colm"),c=contacts.find(x=>x.id===e.dataTransfer.getData("text/plain"));
+  document.querySelectorAll(".colm").forEach(x=>x.classList.remove("over"));if(col&&c&&c.stage!==col.dataset.s){save({...c,stage:col.dataset.s});toast(`Moved to ${col.dataset.s}`)}};
+function nav(n){["1","2","3"].forEach(i=>$("n"+i).classList.toggle("on",i==n));
+  $("vc").hidden=n==3;$("vb").hidden=n!=3;if(n!=3){view=n==1?"list":"board";render()}}
+$("n1").onclick=()=>nav(1);$("n2").onclick=()=>nav(2);$("n3").onclick=()=>nav(3);
+$("add").onclick=()=>openC(null);
+
+/* ---------- editor ---------- */
+function openC(c){
+  editing=c;const x=c||{stage:"New",tags:[]};
+  $("dt").textContent=c?"Edit contact":"New contact";
+  $("f_name").value=x.name||"";$("f_email").value=x.email||"";$("f_phone").value=x.phone||"";$("f_stage").value=x.stage;
+  $("f_platform").value=x.platform||"";$("f_bid").value=x.botcake_id||"";$("f_tags").value=(x.tags||[]).join(", ");$("f_notes").value=x.notes||"";
+  $("del").style.visibility=c?"visible":"hidden";$("dlg").showModal();
+}
+$("cancel").onclick=()=>$("dlg").close();
+$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").close()};
+$("save").onclick=()=>{
+  save({...(editing||{id:uid(),created:Date.now()}),name:$("f_name").value.trim(),email:$("f_email").value.trim().toLowerCase(),
+   phone:$("f_phone").value.trim(),stage:$("f_stage").value,platform:$("f_platform").value.trim(),botcake_id:$("f_bid").value.trim(),
+   tags:splitTags($("f_tags").value),notes:$("f_notes").value});
+  $("dlg").close();toast("Saved");
+};
+$("del").onclick=()=>{if(editing&&confirm("Delete this contact?")){$("dlg").close();remove(editing.id);toast("Deleted")}};
+
+/* ---------- Botcake import ---------- */
+const ALIAS={botcake_id:["user_id","psid","subscriber_id","contact_id","bot_user_id","id","botcake_id"],name:["full_name","fullname","full name","name"],
+ first:["first_name","firstname","first name"],last:["last_name","lastname","last name"],email:["email","email_address","e-mail"],
+ phone:["phone","phone_number","mobile","phone number","mobile_number"],platform:["platform","channel"],tags:["tags","tag","labels"],
+ stage:["stage","status"],notes:["notes","note","last_message","last message"]};
+function parseCSV(t){
+  const rows=[];let r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){t[i+1]=='"'?(f+='"',i++):q=false}else f+=ch}
+    else if(ch=='"')q=true;else if(ch==","){r.push(f);f=""}
+    else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.some(x=>x!==""))rows.push(r);r=[]}
+    else f+=ch}
+  r.push(f);if(r.some(x=>x!==""))rows.push(r);
+  const h=(rows.shift()||[]).map(x=>x.trim());
+  return rows.map(a=>Object.fromEntries(h.map((k,i)=>[k,(a[i]||"").trim()])));
+}
+function parseInput(t){
+  t=t.trim();if(!t)return[];
+  if(t[0]=="["||t[0]=="{"){const j=JSON.parse(t);const a=Array.isArray(j)?j:(j.contacts||j.data||[j]);
+    return a.map(o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,Array.isArray(v)?v.join(", "):(v&&typeof v=="object"?JSON.stringify(v):String(v??""))])))}
+  return parseCSV(t);
+}
+function normPhone(p){const d=String(p||"").replace(/[^\d+]/g,"");if(!d)return"";if(d[0]=="+")return d;
+  if(d.startsWith("09")&&d.length==11)return"+63"+d.slice(1);return d}
+function mapRow(o){
+  const low=Object.fromEntries(Object.entries(o).map(([k,v])=>[k.toLowerCase().trim(),v]));
+  const used=new Set(),get=k=>{for(const a of ALIAS[k]){if(low[a]!==undefined&&low[a]!==""){used.add(a);return low[a]}}return""};
+  let name=get("name");const fi=get("first"),la=get("last");if(!name)name=[fi,la].filter(Boolean).join(" ");
+  const stageRaw=get("stage").toLowerCase();
+  const extra=Object.entries(low).filter(([k,v])=>!used.has(k)&&v).map(([k,v])=>k+": "+v).join("\n");
+  return{botcake_id:get("botcake_id"),name,email:get("email").toLowerCase(),phone:normPhone(get("phone")),platform:get("platform"),
+   tags:splitTags(get("tags")),stage:STAGES.find(s=>s.toLowerCase()===stageRaw)||"",notes:[get("notes"),extra].filter(Boolean).join("\n")};
+}
+function doImport(text){
+  let rows;try{rows=parseInput(text).map(mapRow)}catch(e){toast("Could not read that data");return}
+  if(!rows.length){toast("Nothing to import");return}
+  let add=0,upd=0,skip=0;
+  for(const n of rows){
+    if(!n.botcake_id&&!n.email&&!n.phone&&!n.name){skip++;continue}
+    const ex=contacts.find(c=>(n.botcake_id&&c.botcake_id===n.botcake_id)||(n.email&&c.email===n.email)||(n.phone&&c.phone===n.phone));
+    if(ex){
+      const m={...ex};for(const k of ["botcake_id","name","email","phone","platform"])if(n[k])m[k]=n[k];
+      m.tags=[...new Set([...(ex.tags||[]),...n.tags])];
+      if(n.stage)m.stage=n.stage;
+      if(n.notes&&!(ex.notes||"").includes(n.notes))m.notes=[ex.notes,n.notes].filter(Boolean).join("\n");
+      m.updated=Date.now();contacts[contacts.indexOf(ex)]=m;upd++;
+    }else{contacts.push({id:uid(),created:Date.now(),updated:Date.now(),...n,stage:n.stage||"New"});add++}
+  }
+  persist();render();$("paste").value="";$("file").value="";
+  toast(`${add} added, ${upd} updated${skip?`, ${skip} skipped`:""}`);
+}
+$("imp").onclick=()=>doImport($("paste").value);
+$("file").onchange=e=>{const f=e.target.files[0];if(f)f.text().then(doImport)};
+$("drop").onclick=()=>$("file").click();
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};
+$("drop").ondragleave=()=>$("drop").classList.remove("over");
+$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");const f=e.dataTransfer.files[0];if(f)f.text().then(doImport)};
+
+/* ---------- export ---------- */
+$("exp").onclick=()=>{
+  const cols=["botcake_id","name","email","phone","platform","stage","tags","notes"],q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const csv=[cols.join(",")].concat(contacts.map(c=>cols.map(k=>q(k=="tags"?(c.tags||[]).join("; "):c[k])).join(","))).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="crm-contacts.csv";a.click();URL.revokeObjectURL(a.href);
+};
+render();
+</script>
+</body>
+</html>
