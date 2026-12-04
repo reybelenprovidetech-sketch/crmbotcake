@@ -39,3 +39,9 @@ curl -X POST https://YOUR-APP.vercel.app/api/botcake \
   -H "x-webhook-secret: YOUR_SECRET" -H "content-type: application/json" \
   -d '{"user_id":"t1","full_name":"Test User","phone":"09171234567"}'
 ```
+
+## Troubleshooting
+- **"Offline: 404" / "API not found"** - Vercel is not serving `api/`. In Vercel -> Settings -> General, set **Root Directory** to the folder that holds both `index.html` and `api/`, then redeploy.
+- **"Offline: Database not connected"** - connect Upstash Redis in the Vercel project and redeploy.
+- **"Locked"** - wrong `CRM_PASSWORD`; clear the saved password by running `localStorage.removeItem("botcake-crm:pw")` in the browser console.
+- Open **Connect -> Run connection test** in the CRM to see exactly which part is missing.

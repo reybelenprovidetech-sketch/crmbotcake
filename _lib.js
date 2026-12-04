@@ -71,11 +71,12 @@ async function upsertLead(body) {
     if (n.stage) c.stage = n.stage;
     if (n.notes && !(ex.notes || "").includes(n.notes)) c.notes = [ex.notes, n.notes].filter(Boolean).join("\n");
     c.updated = now;
+    c.activity = [...(ex.activity || []), { t: now, type: "botcake", text: "Updated from Botcake" }].slice(-100);
   } else {
-    c = { id: "c" + now.toString(36) + Math.random().toString(36).slice(2, 6), created: now, updated: now, ...n, stage: n.stage || "New" };
+    c = { id: "c" + now.toString(36) + Math.random().toString(36).slice(2, 6), created: now, updated: now, ...n, stage: n.stage || "New", activity: [{ t: now, type: "botcake", text: "Lead captured from Botcake" }] };
   }
   await saveContacts([c]);
   return { id: c.id, created: !ex };
 }
 
-module.exports = { listContacts, saveContacts, deleteContact, upsertLead, safeEqual };
+module.exports = { cmd, listContacts, saveContacts, deleteContact, upsertLead, safeEqual };
